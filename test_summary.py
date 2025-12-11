@@ -2,6 +2,7 @@ import json
 import csv
 import io
 from pathlib import Path
+from typing import Iterator
 
 
 def get_grade(scores, max_score):
@@ -33,7 +34,7 @@ def get_grade(scores, max_score):
     return 1 + 4 * (scores - min_score) / diff
 
 
-def list_json_files(folder: str) -> list[Path]:
+def list_json_files(folder: str) -> Iterator[Path]:
     path = Path(__file__).parent / folder
     return path.glob("*.json")
 
@@ -45,7 +46,7 @@ if __name__ == "__main__":
 
     # Create a CSV writer object, writing to the buffer
     csv_writer = csv.writer(csv_buffer)
-    csv_writer.writerow(["Name", "Points", "Grade"])
+    csv_writer.writerow(["Name", "Points", "Grade", "Feedback"])
 
     reports_folder = "reports"
 
@@ -64,6 +65,7 @@ if __name__ == "__main__":
         print('#', student_name)
 
         current_suite = ""
+        summary_lines = []
 
         # Print the outcome of each individual test
         for test in report["tests"]:
@@ -72,7 +74,7 @@ if __name__ == "__main__":
 
             # Print the suite name only if it has changed
             if suite_name != current_suite:
-                print(f"\n## {suite_name}\n")
+                summary_lines += ["", f"## {suite_name}", ""]
 
             current_suite = suite_name
 
@@ -83,30 +85,35 @@ if __name__ == "__main__":
 
             outcome = test["outcome"]
 
-            print(f"* {case_name}: {outcome.upper()}")
+            summary_lines.append(
+                f"* {case_name}: {outcome.upper().replace('PASSED', 'OK')}")
 
         summary = report["summary"]
 
-        # Print out all categories in the summary:
-        print('\n## Total\n')
+        # include out all categories in the summary:
+        summary_lines += ["", "## Tulokset", ""]
         for key, value in summary.items():
-            print(f"* {key}: {value}")
+            summary_lines.append(f"* {key}: {value}")
 
-        print()
+        summary_lines.append("")
 
         # Calculate the grade based on the number of passed and total tests
         passed = summary.get("passed", 0)
         total_tests = summary["collected"]
         grade = get_grade(passed, total_tests)
 
-        print(f"Points: {passed} / {total_tests}")
-        print(f"Grade:  {grade:.2f}")
+        summary_lines.append(f"Pisteet: {passed} / {total_tests}")
+        summary_lines.append(f"Arvosana:  {grade:.2f}")
+
+        print('\n'.join(summary_lines))
 
         # Write the student's name and grade to the CSV file
-        csv_writer.writerow([student_name, passed, round(grade, 2)])
+        csv_feedback = "<br>".join(summary_lines)
+        csv_writer.writerow(
+            [student_name, passed, round(grade, 2), csv_feedback])
 
         print('\n\n', '*' * 80, '\n\n', sep='')
 
     csv_content = csv_buffer.getvalue()
     csv_path = Path(__file__).parent / 'summary.csv'
-    csv_path.write_text(csv_content, encoding='utf-8-sig')
+    csv_path.write_text(csv_content, encoding='utf-8')

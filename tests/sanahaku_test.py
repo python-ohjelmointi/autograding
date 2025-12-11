@@ -13,7 +13,7 @@ ghi
 def test_vaakarivi_eteenpain():
     from sanahaku import sanahaku
 
-    assert not sanahaku("dhi", ruudukko)
+    assert not sanahaku("xyz", ruudukko)
 
     assert sanahaku("abc", ruudukko)
     assert sanahaku("def", ruudukko)
@@ -23,7 +23,7 @@ def test_vaakarivi_eteenpain():
 def test_vaakarivi_taaksepain():
     from sanahaku import sanahaku
 
-    assert not sanahaku("dhi", ruudukko)
+    assert not sanahaku("xyz", ruudukko)
 
     assert sanahaku("cba", ruudukko)
     assert sanahaku("fed", ruudukko)
