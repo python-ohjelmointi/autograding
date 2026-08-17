@@ -1,13 +1,10 @@
-# Autograding for Python exercises returned in MS Teams
+# Autograding for Python exercises returned in Moodle
 
-This repository contains the autograding scripts for Python exercises returned
-in MS Teams. Students should submit their Python code as *.py* files, and the
-teacher can run the autograding script to check the submissions from all students
-at once, using *pytest*.
+This repository contains the autograding scripts for Python exercises returned in Moodle. Students submit their Python code as *.py* files, and the teacher can run the autograding script to check the submissions from all students at once, using *pytest*.
 
 ## How to use
 
-The repository contains scripts for both grading a single submission and a batch of submissions from a Sharepoint folder that stores Teams submissions.
+The repository contains scripts for both grading a single submission and a batch of submissions from a Moodle assignment batch export.
 
 ### Single submission
 
