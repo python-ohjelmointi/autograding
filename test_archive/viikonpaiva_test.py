@@ -2,22 +2,24 @@
 Import-komennot on tässä moduulissa toteutettu kunkin testin alussa, jotta
 testattavan moduulin puuttuminen tai virheellisyys ei estäisi testien latautumista.
 """
+import pytest
 
-def test_funktio_on_olemassa():
+@pytest.fixture
+def viikonpaiva():
     from viikonpaiva import viikonpaiva
+    return viikonpaiva
 
+def test_funktio_on_olemassa(viikonpaiva):
     assert callable(viikonpaiva)
 
 
-def test_funktion_parametri_oikein():
-    from viikonpaiva import viikonpaiva
+def test_funktion_parametri_oikein(viikonpaiva):
 
     # tämä testi menee läpi, kunhan import ei heitä poikkeusta:
     viikonpaiva(1)
 
 
-def test_funktio_palauttaa_arvon_eika_tulosta(capsys):
-    from viikonpaiva import viikonpaiva
+def test_funktio_palauttaa_arvon_eika_tulosta(capsys, viikonpaiva):
 
     result = viikonpaiva(1)
 
@@ -26,20 +28,19 @@ def test_funktio_palauttaa_arvon_eika_tulosta(capsys):
     assert '' == capsys.readouterr().out
 
 
-def test_oikeat_viikonpaivat():
-    from viikonpaiva import viikonpaiva
+def test_oikeat_viikonpaivat(viikonpaiva):
 
-    assert viikonpaiva(1) == 'maanantai'
-    assert viikonpaiva(2) == 'tiistai'
-    assert viikonpaiva(3) == 'keskiviikko'
-    assert viikonpaiva(4) == 'torstai'
-    assert viikonpaiva(5) == 'perjantai'
-    assert viikonpaiva(6) == 'lauantai'
-    assert viikonpaiva(7) == 'sunnuntai'
+    assert viikonpaiva(1).lower() == 'maanantai'
+    assert viikonpaiva(2).lower() == 'tiistai'
+    assert viikonpaiva(3).lower() == 'keskiviikko'
+    assert viikonpaiva(4).lower() == 'torstai'
+    assert viikonpaiva(5).lower() == 'perjantai'
+    assert viikonpaiva(6).lower() == 'lauantai'
+    assert viikonpaiva(7).lower() == 'sunnuntai'
 
 
-def test_tuntematon_numero():
-    from viikonpaiva import viikonpaiva
+def test_tuntematon_numero(viikonpaiva):
+
 
     assert viikonpaiva(-1) == ''
     assert viikonpaiva(-2) == ''

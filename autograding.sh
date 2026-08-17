@@ -4,6 +4,7 @@
 find students -type f ! -name '[a-z_]*.py' -exec echo "Unknown file found: {}" \; -exec false \;
 
 # create the folder to save individual reports in
+rm -rf reports
 mkdir reports
 
 # find all unique student directories and run tests

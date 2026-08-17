@@ -11,5 +11,4 @@ reports
 
 __pycache__
 
-submission/*.py
-submission/*.json
+submission/
