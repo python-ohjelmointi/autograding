@@ -7,11 +7,6 @@ testattavan moduulin puuttuminen tai virheellisyys ei estäisi testien latautumi
 
 @pytest.fixture
 def sanity_check():
-    """
-    Tarkastaa, että ylipäänsä joku osa logiikasta on toteutettu oikein.
-    Tyhjällä ruudukolla ei saa löytyä bingoa, ja jos kaikki numerot on arvottu,
-    niin bingon pitää löytyä mistä tahansa suunnasta.
-    """
     from bingo import tarkista_bingo
 
     assert not tarkista_bingo(ruudukko(), [])
